@@ -162,7 +162,7 @@ dependencies = [
  "agave-feature-set",
  "agave-logger",
  "agave-precompiles",
- "bincode",
+ "bincode 3.0.0",
  "bytemuck",
  "ed25519-dalek 1.0.1",
  "hex",
@@ -238,7 +238,7 @@ dependencies = [
  "agave-fs",
  "agave-logger",
  "assert_matches",
- "bincode",
+ "bincode 3.0.0",
  "bzip2",
  "crossbeam-channel",
  "log",
@@ -275,7 +275,7 @@ name = "agave-transaction-view"
 version = "4.2.0-alpha.0"
 dependencies = [
  "agave-transaction-view",
- "bincode",
+ "bincode 3.0.0",
  "criterion",
  "solana-hash 4.3.0",
  "solana-instruction",
@@ -1204,6 +1204,12 @@ checksum = "b1f45e9417d87227c7a56d22e471c6206462cba514c7590c09aff4cf6d1ddcad"
 dependencies = [
  "serde",
 ]
+
+[[package]]
+name = "bincode"
+version = "3.0.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "fd6a120d2e16b3e1b4a24bd70f23b12d3e16b81f113364a26935f8db7245452d"
 
 [[package]]
 name = "bindgen"
@@ -6997,7 +7003,7 @@ version = "4.3.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "87c1b95bd432efb92837bc38001365e5acb5c0175b199bc447b08a8c320ecf6c"
 dependencies = [
- "bincode",
+ "bincode 1.3.3",
  "qualifier_attr",
  "serde",
  "serde_bytes",
@@ -7019,7 +7025,7 @@ dependencies = [
  "Inflector",
  "assert_matches",
  "base64 0.22.1",
- "bincode",
+ "bincode 3.0.0",
  "bs58",
  "bv",
  "serde",
@@ -7074,7 +7080,7 @@ version = "3.1.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "a9cf16495d9eb53e3d04e72366a33bb1c20c24e78c171d8b8f5978357b63ae95"
 dependencies = [
- "bincode",
+ "bincode 1.3.3",
  "serde_core",
  "solana-address 2.6.0",
  "solana-program-error",
@@ -7090,7 +7096,7 @@ dependencies = [
  "agave-reserved-account-keys",
  "ahash 0.8.12",
  "assert_matches",
- "bincode",
+ "bincode 3.0.0",
  "blake3",
  "bv",
  "criterion",
@@ -7198,7 +7204,7 @@ version = "3.1.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "115b4f773acc4f3f3cb986b0d335e9845c0368c82b0940410935bc11ae065578"
 dependencies = [
- "bincode",
+ "bincode 1.3.3",
  "bytemuck",
  "serde",
  "serde_derive",
@@ -7236,7 +7242,7 @@ version = "3.1.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "278a1a5bad62cd9da89ac8d4b7ec444e83caa8ae96aa656dfc27684b28d49a5d"
 dependencies = [
- "bincode",
+ "bincode 1.3.3",
  "serde_core",
  "solana-instruction-error",
 ]
@@ -7257,7 +7263,7 @@ name = "solana-bloom"
 version = "4.2.0-alpha.0"
 dependencies = [
  "bencher",
- "bincode",
+ "bincode 3.0.0",
  "bv",
  "fnv",
  "rand 0.9.4",
@@ -7346,7 +7352,7 @@ name = "solana-bpf-loader-program"
 version = "4.2.0-alpha.0"
 dependencies = [
  "assert_matches",
- "bincode",
+ "bincode 3.0.0",
  "criterion",
  "qualifier_attr",
  "rand 0.9.4",
@@ -7388,7 +7394,7 @@ version = "4.2.0-alpha.0"
 dependencies = [
  "agave-feature-set",
  "assert_matches",
- "bincode",
+ "bincode 3.0.0",
  "solana-account 4.3.0",
  "solana-bpf-loader-program",
  "solana-clock",
@@ -7528,7 +7534,7 @@ dependencies = [
  "agave-logger",
  "agave-votor-messages",
  "assert_matches",
- "bincode",
+ "bincode 3.0.0",
  "bs58",
  "clap 2.33.3",
  "console 0.16.3",
@@ -7669,7 +7675,7 @@ name = "solana-client"
 version = "4.2.0-alpha.0"
 dependencies = [
  "async-trait",
- "bincode",
+ "bincode 3.0.0",
  "crossbeam-channel",
  "dashmap",
  "futures-util",
@@ -7767,7 +7773,7 @@ name = "solana-compute-budget-instruction"
 version = "4.2.0-alpha.0"
 dependencies = [
  "agave-feature-set",
- "bincode",
+ "bincode 3.0.0",
  "criterion",
  "rand 0.9.4",
  "solana-borsh",
@@ -7828,7 +7834,7 @@ version = "2.0.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "63e401ae56aed512821cc7a0adaa412ff97fecd2dff4602be7b1330d2daec0c4"
 dependencies = [
- "bincode",
+ "bincode 1.3.3",
  "serde",
  "serde_derive",
  "solana-account 3.4.0",
@@ -7882,7 +7888,7 @@ dependencies = [
  "assert_matches",
  "async-trait",
  "bencher",
- "bincode",
+ "bincode 3.0.0",
  "bitvec",
  "bytes",
  "chrono",
@@ -8314,7 +8320,7 @@ version = "4.0.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "bd7545e02f91da1d6996f32b18f7796aa01e0682f8f3a7434b82cd1a10448add"
 dependencies = [
- "bincode",
+ "bincode 1.3.3",
  "serde",
  "serde_derive",
  "solana-account 4.3.0",
@@ -8378,7 +8384,7 @@ version = "3.5.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "e6fc5ab0701253517fdc7de93f965988cce05e52ac494f9c11e1f46742b2c346"
 dependencies = [
- "bincode",
+ "bincode 1.3.3",
  "boxcar",
  "bs58",
  "bv",
@@ -8416,7 +8422,7 @@ version = "4.0.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "5415e781581524a972a3de931d1716d90c0ee08beaa1f34e3108339caf9ee450"
 dependencies = [
- "bincode",
+ "bincode 1.3.3",
  "chrono",
  "memmap2 0.5.10",
  "serde",
@@ -8495,7 +8501,7 @@ dependencies = [
  "anyhow",
  "arc-swap",
  "assert_matches",
- "bincode",
+ "bincode 3.0.0",
  "bs58",
  "bv",
  "criterion",
@@ -8638,7 +8644,7 @@ version = "3.4.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "37ebb0ffd19263051bc3f683fcc086134b8ff23af894dcb63f7563c7137b42f1"
 dependencies = [
- "bincode",
+ "bincode 1.3.3",
  "serde",
  "serde_derive",
  "solana-define-syscall 5.1.0",
@@ -8763,7 +8769,7 @@ dependencies = [
  "agave-votor-messages",
  "anyhow",
  "assert_matches",
- "bincode",
+ "bincode 3.0.0",
  "bitflags 2.11.1",
  "bs58",
  "bytes",
@@ -8974,7 +8980,7 @@ version = "4.2.0-alpha.0"
 dependencies = [
  "agave-logger",
  "anyhow",
- "bincode",
+ "bincode 3.0.0",
  "bytes",
  "cfg-if 1.0.4",
  "crossbeam-channel",
@@ -9070,7 +9076,7 @@ version = "4.1.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "0ad62e1045c2347a0c0e219a6ceb0abfe904be622920996bfcac8d116fabe3c7"
 dependencies = [
- "bincode",
+ "bincode 1.3.3",
  "bitflags 2.11.1",
  "cfg_eval",
  "serde",
@@ -9092,7 +9098,7 @@ dependencies = [
  "arc-swap",
  "assert_matches",
  "bencher",
- "bincode",
+ "bincode 3.0.0",
  "bytes",
  "caps",
  "libc",
@@ -9137,7 +9143,7 @@ dependencies = [
  "agave-votor-messages",
  "arc-swap",
  "assert_matches",
- "bincode",
+ "bincode 3.0.0",
  "core_affinity",
  "criterion",
  "crossbeam-channel",
@@ -9260,7 +9266,7 @@ dependencies = [
 name = "solana-program-binaries"
 version = "4.2.0-alpha.0"
 dependencies = [
- "bincode",
+ "bincode 3.0.0",
  "solana-account 4.3.0",
  "solana-loader-v3-interface",
  "solana-pubkey 4.2.0",
@@ -9322,7 +9328,7 @@ version = "4.2.0-alpha.0"
 dependencies = [
  "assert_matches",
  "base64 0.22.1",
- "bincode",
+ "bincode 3.0.0",
  "cfg-if 1.0.4",
  "itertools 0.14.0",
  "log",
@@ -9380,7 +9386,7 @@ dependencies = [
  "assert_matches",
  "async-trait",
  "base64 0.22.1",
- "bincode",
+ "bincode 3.0.0",
  "chrono-humanize",
  "log",
  "serde",
@@ -9677,7 +9683,7 @@ dependencies = [
  "assert_matches",
  "async-trait",
  "base64 0.22.1",
- "bincode",
+ "bincode 3.0.0",
  "bs58",
  "crossbeam-channel",
  "futures 0.3.32",
@@ -9812,7 +9818,7 @@ dependencies = [
  "arrayref",
  "assert_matches",
  "base64 0.22.1",
- "bincode",
+ "bincode 3.0.0",
  "bitvec",
  "bytemuck",
  "criterion",
@@ -10018,7 +10024,7 @@ version = "3.0.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "ad4cf8232f7aef9ff2dd95d701f63e3c11909dec2400def5c361be29d24291e7"
 dependencies = [
- "bincode",
+ "bincode 1.3.3",
  "digest 0.10.7",
  "k256",
  "serde",
@@ -10279,7 +10285,7 @@ version = "4.2.0-alpha.0"
 dependencies = [
  "agave-reserved-account-keys",
  "base64 0.22.1",
- "bincode",
+ "bincode 3.0.0",
  "bzip2",
  "flate2",
  "futures 0.3.32",
@@ -10388,7 +10394,7 @@ dependencies = [
  "agave-precompiles",
  "ahash 0.8.12",
  "assert_matches",
- "bincode",
+ "bincode 3.0.0",
  "env_logger",
  "libsecp256k1",
  "log",
@@ -10525,7 +10531,7 @@ name = "solana-syscalls"
 version = "4.2.0-alpha.0"
 dependencies = [
  "assert_matches",
- "bincode",
+ "bincode 3.0.0",
  "libsecp256k1",
  "num-traits",
  "solana-account 4.3.0",
@@ -10604,7 +10610,7 @@ name = "solana-system-program"
 version = "4.2.0-alpha.0"
 dependencies = [
  "assert_matches",
- "bincode",
+ "bincode 3.0.0",
  "criterion",
  "log",
  "solana-account 4.3.0",
@@ -10652,7 +10658,7 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "1632b69b4f72489db5949a10e8308c229dfa003f99ecaa7477b376807c7b81f4"
 dependencies = [
  "base64 0.22.1",
- "bincode",
+ "bincode 1.3.3",
  "bytemuck",
  "bytemuck_derive",
  "lazy_static",
@@ -10830,7 +10836,7 @@ dependencies = [
 name = "solana-transaction-context"
 version = "4.2.0-alpha.0"
 dependencies = [
- "bincode",
+ "bincode 3.0.0",
  "qualifier_attr",
  "serde",
  "solana-account 4.3.0",
@@ -10872,7 +10878,7 @@ dependencies = [
  "agave-reserved-account-keys",
  "base64 0.22.1",
  "bencher",
- "bincode",
+ "bincode 3.0.0",
  "borsh",
  "bs58",
  "bytemuck",
@@ -10914,7 +10920,7 @@ name = "solana-transaction-status-client-types"
 version = "4.2.0-alpha.0"
 dependencies = [
  "base64 0.22.1",
- "bincode",
+ "bincode 3.0.0",
  "bs58",
  "serde",
  "serde_json",
@@ -11063,7 +11069,7 @@ name = "solana-version"
 version = "4.2.0-alpha.0"
 dependencies = [
  "agave-feature-set",
- "bincode",
+ "bincode 3.0.0",
  "rand 0.9.4",
  "semver 1.0.28",
  "serde",
@@ -11082,7 +11088,7 @@ dependencies = [
  "agave-logger",
  "arbitrary",
  "bencher",
- "bincode",
+ "bincode 3.0.0",
  "log",
  "qualifier_attr",
  "rand 0.9.4",
@@ -11119,7 +11125,7 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "d495cb001d3373229ba523625783e5168707f70a9c38ddc90fbc5b0470d600ea"
 dependencies = [
  "arbitrary",
- "bincode",
+ "bincode 1.3.3",
  "cfg_eval",
  "num-derive",
  "num-traits",
@@ -11148,7 +11154,7 @@ dependencies = [
  "agave-feature-set",
  "agave-logger",
  "assert_matches",
- "bincode",
+ "bincode 3.0.0",
  "criterion",
  "log",
  "qualifier_attr",
@@ -11220,7 +11226,7 @@ checksum = "9602bcb1f7af15caef92b91132ec2347e1c51a72ecdbefdaefa3eac4b8711475"
 dependencies = [
  "aes-gcm-siv",
  "base64 0.22.1",
- "bincode",
+ "bincode 1.3.3",
  "bytemuck",
  "bytemuck_derive",
  "curve25519-dalek 4.1.3",
@@ -11257,7 +11263,7 @@ checksum = "09670ff59f60e6ddc2209c2e4353992a9b9f01d4e244f3e9d67bd5146e33d388"
 dependencies = [
  "aes-gcm-siv",
  "base64 0.22.1",
- "bincode",
+ "bincode 1.3.3",
  "bytemuck",
  "bytemuck_derive",
  "curve25519-dalek 4.1.3",
