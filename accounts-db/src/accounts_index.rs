@@ -6,6 +6,8 @@ mod iter;
 mod roots_tracker;
 mod secondary;
 mod stats;
+use turbovec::IdMapIndex;
+
 use {
     crate::{
         accounts_scan::ScanConfig,
@@ -223,10 +225,16 @@ pub enum AccountsIndexScanResult {
     /// reduce refcount by 1 and log if ref_count != 0 after unref
     UnrefLog0,
 }
-
-#[derive(Debug)]
 /// T: account info type to interact in in-memory items
 /// U: account info type to be persisted to disk
+/// Wrapper around IdMapIndex that implements Debug for account pubkey lookups
+pub struct TurboAccountIndex(pub IdMapIndex);
+impl std::fmt::Debug for TurboAccountIndex {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        write!(f, "TurboAccountIndex(len={})", self.0.len())
+    }
+}
+
 pub struct AccountsIndex<T: IndexValue, U: DiskIndexValue + From<T> + Into<T>> {
     pub account_maps: Box<[Arc<InMemAccountsIndex<T, U>>]>,
     pub bin_calculator: PubkeyBinCalculator,
@@ -243,6 +251,14 @@ pub struct AccountsIndex<T: IndexValue, U: DiskIndexValue + From<T> + Into<T>> {
     pub roots_added: AtomicUsize,
     /// # roots removed since last check
     pub roots_removed: AtomicUsize,
+    /// TurboVec compressed index for fast pubkey existence checks
+    pub turbo_account_index: std::sync::Arc<std::sync::RwLock<TurboAccountIndex>>,
+}
+
+impl<T: IndexValue, U: DiskIndexValue + From<T> + Into<T>> std::fmt::Debug for AccountsIndex<T, U> {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        write!(f, "AccountsIndex(bins={})", self.account_maps.len())
+    }
 }
 
 impl<T: IndexValue, U: DiskIndexValue + From<T> + Into<T>> AccountsIndex<T, U> {
@@ -257,6 +273,9 @@ impl<T: IndexValue, U: DiskIndexValue + From<T> + Into<T>> AccountsIndex<T, U> {
             purge_older_root_entries_one_slot_list: AtomicUsize::default(),
             account_maps,
             bin_calculator,
+            turbo_account_index: std::sync::Arc::new(std::sync::RwLock::new(
+                TurboAccountIndex(IdMapIndex::new_lazy(4).expect("Failed to create TurboVec account index")),
+            )),
             program_id_index: SecondaryIndex::<RwLockSecondaryIndexEntry>::new(
                 "program_id_index_stats",
             ),
@@ -312,6 +331,18 @@ impl<T: IndexValue, U: DiskIndexValue + From<T> + Into<T>> AccountsIndex<T, U> {
         pubkey: &Pubkey,
         callback: impl FnOnce(Option<&AccountMapEntry<T>>) -> (bool, R),
     ) -> R {
+        // TurboVec fast-path: if index is populated and pubkey not found, skip bin lookup
+        {
+            let pk = pubkey.as_ref();
+            let id = u64::from_le_bytes(pk[..8].try_into().unwrap_or([0u8; 8]));
+            if let Ok(index) = self.turbo_account_index.read() {
+                if !index.0.is_empty() && !index.0.contains(id) {
+                    // Definitely not in index - call callback with None directly
+                    let (_, result) = callback(None);
+                    return result;
+                }
+            }
+        }
         self.get_bin(pubkey).get_internal_inner(pubkey, callback)
     }
 
@@ -945,6 +976,15 @@ impl<T: IndexValue, U: DiskIndexValue + From<T> + Into<T>> AccountsIndex<T, U> {
             &self.storage.storage,
             store_raw,
         );
+        // TurboVec: encode pubkey as 32-dim vector and insert into compressed index
+        {
+            let pk = pubkey.as_ref();
+            let vector: Vec<f32> = pk.iter().map(|b| *b as f32 / 255.0).collect();
+            let id = u64::from_le_bytes(pk[..8].try_into().unwrap_or([0u8; 8]));
+            if let Ok(mut index) = self.turbo_account_index.write() {
+                let _ = index.0.add_with_ids(&vector, &[id]);
+            }
+        }
         let map = self.get_bin(pubkey);
         map.upsert(pubkey, new_item, Some(old_slot), reclaims, reclaim);
     }
