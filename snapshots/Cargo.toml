@@ -31,7 +31,6 @@ regex = { workspace = true }
 semver = { workspace = true }
 solana-accounts-db = { workspace = true }
 solana-clock = { workspace = true }
-solana-genesis-config = { workspace = true }
 solana-hash = { workspace = true }
 solana-lattice-hash = { workspace = true }
 solana-measure = { workspace = true }
@@ -44,6 +43,7 @@ thiserror = { workspace = true }
 wincode = { workspace = true }
 zstd = { workspace = true }
 
+solana-genesis-config = "4.0.0"
 [dev-dependencies]
 agave-logger = { path = "../logger", features = ["agave-unstable-api"] }
 assert_matches = { workspace = true }

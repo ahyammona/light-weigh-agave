@@ -21,7 +21,6 @@ agave-unstable-api = []
 dev-context-only-utils = []
 
 [dependencies]
-agave-votor-messages = { workspace = true }
 crossbeam-channel = { workspace = true }
 log = { workspace = true }
 num_cpus = { workspace = true }
@@ -45,6 +44,7 @@ solana-transaction-error = { workspace = true }
 thiserror = { workspace = true }
 wincode = { workspace = true }
 
+agave-votor-messages = { workspace = true }
 [dev-dependencies]
 agave-logger = { path = "../logger", features = ["agave-unstable-api"] }
 agave-reserved-account-keys = { path = "../reserved-account-keys", features = ["agave-unstable-api"] }

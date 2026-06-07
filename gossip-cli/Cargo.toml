@@ -23,9 +23,9 @@ clap = { workspace = true }
 log = { workspace = true }
 solana-clap-utils = { workspace = true }
 solana-gossip = { workspace = true }
-solana-net-utils = { workspace = true }
 solana-pubkey = { version = "=4.2.0", features = ["rand"] }
 solana-version = { workspace = true }
 
+solana-net-utils = { workspace = true }
 [lints]
 workspace = true

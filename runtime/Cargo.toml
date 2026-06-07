@@ -19,7 +19,6 @@ name = "solana_runtime"
 [features]
 agave-unstable-api = []
 dev-context-only-utils = [
-    "agave-votor-messages/dev-context-only-utils",
     "solana-accounts-db/dev-context-only-utils",
     "solana-program-binaries",
     "solana-svm/dev-context-only-utils",
@@ -57,7 +56,6 @@ agave-fs = { workspace = true }
 agave-precompiles = { workspace = true }
 agave-reserved-account-keys = { workspace = true }
 agave-snapshots = { workspace = true }
-agave-votor-messages = { workspace = true }
 ahash = { workspace = true }
 aquamarine = { workspace = true }
 arc-swap = { workspace = true }
@@ -118,7 +116,6 @@ solana-frozen-abi = { workspace = true, optional = true, features = [
 solana-frozen-abi-macro = { workspace = true, optional = true, features = [
     "frozen-abi",
 ] }
-solana-genesis-config = { workspace = true, features = ["serde"] }
 solana-hard-forks = { workspace = true, features = ["serde"] }
 solana-hash = { workspace = true, features = ["atomic"] }
 solana-inflation = { workspace = true, features = ["serde"] }
@@ -182,6 +179,8 @@ tempfile = { workspace = true }
 thiserror = { workspace = true }
 wincode = { workspace = true }
 
+agave-votor-messages = { workspace = true }
+solana-genesis-config = { version = "4.0.0", features = ["serde"] }
 [dev-dependencies]
 agave-logger = { path = "../logger", features = ["agave-unstable-api"] }
 agave-transaction-view = { path = "../transaction-view", features = ["agave-unstable-api"] }

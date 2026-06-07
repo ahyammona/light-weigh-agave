@@ -20,8 +20,6 @@ agave-unstable-api = []
 [dependencies]
 agave-logger = { workspace = true }
 agave-snapshots = { workspace = true }
-agave-votor = { workspace = true }
-agave-xdp = { workspace = true }
 chrono = { workspace = true, features = ["default", "serde"] }
 clap = { workspace = true }
 console = { workspace = true }
@@ -51,11 +49,8 @@ solana-cli-output = { workspace = true }
 solana-clock = { workspace = true }
 solana-commitment-config = { workspace = true }
 solana-core = { workspace = true }
-solana-download-utils = { workspace = true }
 solana-entry = { workspace = true }
 solana-epoch-schedule = { workspace = true }
-solana-faucet = { workspace = true }
-solana-genesis-utils = { workspace = true }
 solana-geyser-plugin-manager = { workspace = true }
 solana-gossip = { workspace = true }
 solana-hash = { workspace = true }
@@ -65,7 +60,6 @@ solana-ledger = { workspace = true }
 solana-message = { workspace = true }
 solana-metrics = { workspace = true }
 solana-native-token = { workspace = true }
-solana-net-utils = { workspace = true }
 solana-perf = { workspace = true }
 solana-poh = { workspace = true }
 solana-pubkey = { workspace = true }
@@ -78,10 +72,8 @@ solana-runtime = { workspace = true }
 solana-sdk-ids = { workspace = true }
 solana-send-transaction-service = { workspace = true }
 solana-signer = { workspace = true }
-solana-storage-bigtable = { workspace = true }
 solana-streamer = { workspace = true }
 solana-system-interface = { workspace = true }
-solana-test-validator = { workspace = true }
 solana-tpu-client = { workspace = true }
 solana-turbine = { workspace = true }
 solana-unified-scheduler-pool = { workspace = true }
@@ -101,6 +93,12 @@ caps = { workspace = true }
 [target."cfg(unix)".dependencies]
 libc = { workspace = true }
 
+agave-votor = { workspace = true }
+solana-net-utils = { workspace = true }
+solana-faucet = { workspace = true }
+solana-download-utils = { workspace = true }
+solana-genesis-utils = { workspace = true }
+solana-storage-bigtable = { workspace = true }
 [dev-dependencies]
 assert_cmd = { workspace = true }
 assert_matches = { workspace = true }

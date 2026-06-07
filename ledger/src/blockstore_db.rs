@@ -1,4 +1,13 @@
 pub use rocksdb::Direction as IteratorDirection;
+use turbovec::IdMapIndex;
+
+/// Wrapper around IdMapIndex that implements Debug
+pub struct TurboIndex(pub IdMapIndex);
+impl std::fmt::Debug for TurboIndex {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        write!(f, "TurboIndex(len={})", self.0.len())
+    }
+}
 use {
     crate::{
         blockstore::{
@@ -91,6 +100,8 @@ pub(crate) struct Rocks {
     oldest_slot: OldestSlot,
     column_options: Arc<LedgerColumnOptions>,
     write_batch_perf_status: PerfSamplingStatus,
+    /// TurboVec compressed index for fast transaction lookups
+    pub turbo_tx_index: std::sync::Arc<std::sync::RwLock<TurboIndex>>,
 }
 
 impl Rocks {
@@ -146,6 +157,9 @@ impl Rocks {
             oldest_slot,
             column_options,
             write_batch_perf_status: PerfSamplingStatus::default(),
+            turbo_tx_index: std::sync::Arc::new(std::sync::RwLock::new(
+                TurboIndex(IdMapIndex::new_lazy(4).expect("Failed to create TurboVec index")),
+            )),
         };
 
         rocks.configure_compaction();

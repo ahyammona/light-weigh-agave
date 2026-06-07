@@ -1,5 +1,4 @@
 [package]
-name = "solana-zk-elgamal-proof-program-tests"
 publish = false
 version = { workspace = true }
 authors = { workspace = true }

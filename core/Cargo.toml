@@ -20,7 +20,6 @@ dev-context-only-utils = [
     "solana-perf/dev-context-only-utils",
     "solana-runtime/dev-context-only-utils",
     "solana-streamer/dev-context-only-utils",
-    "agave-votor/dev-context-only-utils",
 ]
 frozen-abi = [
     "dep:solana-frozen-abi",
@@ -50,9 +49,6 @@ agave-scheduler-bindings = { workspace = true }
 agave-scheduling-utils = { workspace = true }
 agave-snapshots = { workspace = true }
 agave-transaction-view = { workspace = true }
-agave-votor = { workspace = true }
-agave-votor-messages = { workspace = true }
-agave-xdp = { workspace = true }
 ahash = { workspace = true }
 anyhow = { workspace = true }
 arc-swap = { workspace = true }
@@ -108,8 +104,6 @@ solana-frozen-abi = { workspace = true, optional = true, features = [
 solana-frozen-abi-macro = { workspace = true, optional = true, features = [
     "frozen-abi",
 ] }
-solana-genesis-config = { workspace = true }
-solana-genesis-utils = { workspace = true }
 solana-geyser-plugin-manager = { workspace = true }
 solana-gossip = { workspace = true }
 solana-hard-forks = { workspace = true }
@@ -122,7 +116,6 @@ solana-measure = { workspace = true }
 solana-message = { workspace = true }
 solana-metrics = { workspace = true }
 solana-native-token = { workspace = true }
-solana-net-utils = { workspace = true }
 solana-nonce = { workspace = true }
 solana-packet = { workspace = true }
 solana-perf = { workspace = true }
@@ -151,7 +144,6 @@ solana-system-interface = { workspace = true }
 solana-system-transaction = { workspace = true }
 solana-sysvar = { workspace = true }
 solana-time-utils = { workspace = true }
-solana-tls-utils = { workspace = true }
 solana-tpu-client = { workspace = true }
 solana-tpu-client-next = { workspace = true }
 solana-transaction = { workspace = true }
@@ -181,6 +173,12 @@ jemalloc-ctl = { workspace = true }
 [target."cfg(unix)".dependencies]
 sysctl = { workspace = true }
 
+agave-votor = { workspace = true }
+agave-votor-messages = { workspace = true }
+solana-net-utils = { workspace = true }
+solana-tls-utils = { workspace = true }
+solana-genesis-config = { workspace = true }
+solana-genesis-utils = { workspace = true }
 [dev-dependencies]
 agave-reserved-account-keys = { path = "../reserved-account-keys", features = ["agave-unstable-api"] }
 agave-scheduler-bindings = { path = "../scheduler-bindings", features = ["agave-unstable-api"] }
@@ -201,7 +199,6 @@ solana-gossip = { path = "../gossip", features = ["agave-unstable-api", "dev-con
 solana-keypair = { workspace = true }
 solana-ledger = { path = "../ledger", features = ["agave-unstable-api", "dev-context-only-utils"] }
 solana-loader-v3-interface = { workspace = true }
-solana-net-utils = { path = "../net-utils", features = ["agave-unstable-api", "dev-context-only-utils"] }
 solana-nonce-account = { workspace = true, features = ["wincode"] }
 solana-poh = { path = "../poh", features = ["agave-unstable-api", "dev-context-only-utils"] }
 solana-program-binaries = { path = "../program-binaries", features = ["agave-unstable-api"] }

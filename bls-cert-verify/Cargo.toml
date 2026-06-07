@@ -14,7 +14,6 @@ agave-unstable-api = []
 dev-context-only-utils = []
 
 [dependencies]
-agave-votor-messages = { workspace = true }
 bitvec = { workspace = true }
 qualifier_attr = { workspace = true }
 rayon = { workspace = true }
@@ -23,11 +22,11 @@ solana-signer-store = { workspace = true }
 thiserror = { workspace = true }
 wincode = { workspace = true }
 
+agave-votor-messages = { workspace = true }
 [dev-dependencies]
 # See order-crates-for-publishing.py for using this unusual `path = "."`
 agave-bls-cert-verify = { path = ".", features = ["agave-unstable-api", "dev-context-only-utils"] }
 # See order-crates-for-publishing.py for using this unusual `path`
-agave-votor = { path = "../votor", features = ["agave-unstable-api"] }
 criterion = { workspace = true }
 solana-hash = { workspace = true }
 

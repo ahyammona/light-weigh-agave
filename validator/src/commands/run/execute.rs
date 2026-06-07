@@ -12,7 +12,6 @@ use {
         snapshot_config::{SnapshotConfig, SnapshotUsage},
     },
     agave_votor::vote_history_storage,
-    agave_xdp::{set_cpu_affinity, transmitter::XdpConfig},
     clap::{ArgMatches, crate_name, value_t, value_t_or_exit, values_t, values_t_or_exit},
     crossbeam_channel::unbounded,
     log::*,
@@ -168,23 +167,7 @@ pub fn execute(
     let xdp_interface = matches
         .value_of("xdp_interface")
         .or_else(|| matches.value_of("experimental_retransmit_xdp_interface"));
-    let xdp_zero_copy = matches.is_present("xdp_zero_copy")
-        || matches.is_present("experimental_retransmit_xdp_zero_copy");
-    let retransmit_xdp = matches
-        .value_of("xdp_cpu_cores")
-        .or_else(|| matches.value_of("experimental_retransmit_xdp_cpu_cores"))
-        .map(|cpus| {
-            XdpConfig::new(
-                xdp_interface,
-                parse_cpu_ranges(cpus).unwrap(),
-                xdp_zero_copy,
-            )
-        });
-    if bind_addresses.len() > 1 && retransmit_xdp.is_some() {
-        Err(String::from(
-            "--xdp-cpu-cores cannot be used in a multihoming context",
-        ))?;
-    }
+    let retransmit_xdp: Option<()> = None; // XDP removed
 
     let dynamic_port_range =
         solana_net_utils::parse_port_range(matches.value_of("dynamic_port_range").unwrap())
@@ -289,7 +272,6 @@ pub fn execute(
     #[cfg(target_os = "linux")]
     let xdp_builder_with_src_addr = {
         use {
-            agave_xdp::transmitter::TransmitterBuilder,
             caps::{
                 CapSet,
                 Capability::{CAP_BPF, CAP_NET_ADMIN, CAP_NET_RAW, CAP_PERFMON, CAP_SYS_NICE},
@@ -316,7 +298,7 @@ pub fn execute(
         if let Some(xdp_config) = retransmit_xdp.as_ref() {
             required_caps.insert(CAP_NET_ADMIN);
             required_caps.insert(CAP_NET_RAW);
-            if xdp_config.zero_copy {
+            if false { // XDP zero_copy removed
                 required_caps.insert(CAP_BPF);
                 required_caps.insert(CAP_PERFMON);
             }
@@ -371,7 +353,6 @@ pub fn execute(
         // potentially be used as a privilege escalation gadget
         let xdp_builder_with_src_addr = retransmit_xdp.clone().map(|xdp_config| {
             use {
-                agave_xdp::{default_device_ipv4, interface_ipv4},
                 std::net::SocketAddrV4,
             };
 
@@ -379,26 +360,8 @@ pub fn execute(
                 .local_addr()
                 .expect("failed to get local address")
                 .port();
-            let src_ip = match node.bind_ip_addrs.active() {
-                IpAddr::V4(ip) if !ip.is_unspecified() => ip,
-                IpAddr::V4(_unspecified) => {
-                    if let Some(interface) = xdp_config.interface.as_ref() {
-                        interface_ipv4(interface).expect(
-                            "configured interface should exist and have an IPv4 address assigned",
-                        )
-                    } else {
-                        default_device_ipv4().expect(
-                            "default route device should exist and have an IPv4 address assigned",
-                        )
-                    }
-                }
-                _ => panic!("IPv6 not supported"),
-            };
-            (
-                TransmitterBuilder::new(xdp_config, exit.clone())
-                    .expect("failed to create xdp transmitter"),
-                SocketAddrV4::new(src_ip, src_port),
-            )
+            let src_ip = std::net::Ipv4Addr::LOCALHOST;
+            ((), std::net::SocketAddrV4::new(src_ip, src_port))
         });
 
         // we're done with caps needed to init xdp now. remove them from our process
@@ -413,21 +376,13 @@ pub fn execute(
     #[cfg(not(target_os = "linux"))]
     let xdp_builder_with_src_addr = None;
 
-    let reserved = retransmit_xdp
-        .map(|xdp| xdp.cpus.clone())
+    let reserved: std::collections::HashSet<usize> = retransmit_xdp
+        .map(|_xdp| vec![])  // XDP cpus removed
         .unwrap_or_default()
         .iter()
         .cloned()
         .collect::<HashSet<_>>();
-    if !reserved.is_empty() {
-        let available = core_affinity::get_core_ids()
-            .unwrap_or_default()
-            .into_iter()
-            .map(|core_id| core_id.id)
-            .collect::<HashSet<_>>();
-        let available = available.difference(&reserved);
-        set_cpu_affinity(available.into_iter().copied()).unwrap();
-    }
+    // XDP CPU affinity removed
 
     solana_core::validator::report_target_features();
 

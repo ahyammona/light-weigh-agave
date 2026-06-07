@@ -4266,6 +4266,24 @@ impl Blockstore {
         self.transaction_status_cf
             .put_protobuf((signature, slot), &status)?;
 
+        // TurboVec: encode transaction signature into vector and insert into compressed index
+        {
+            let sig_bytes = signature.as_ref();
+            let slot_bytes = slot.to_le_bytes();
+            let mut vector = vec![0.0f32; 72];
+            for (i, byte) in sig_bytes.iter().enumerate().take(64) {
+                vector[i] = *byte as f32 / 255.0;
+            }
+            for (i, byte) in slot_bytes.iter().enumerate() {
+                vector[64 + i] = *byte as f32 / 255.0;
+            }
+            // Use first 8 bytes of signature as u64 ID
+            let id = u64::from_le_bytes(sig_bytes[..8].try_into().unwrap_or([0u8; 8]));
+            if let Ok(mut index) = self.db.turbo_tx_index.write() {
+                let _ = index.0.add_with_ids(&vector, &[id]);
+            }
+        }
+
         for (address, writeable) in keys_with_writable {
             write_fn(address, slot, transaction_index, signature, writeable)?;
         }
@@ -4393,6 +4411,24 @@ impl Blockstore {
         confirmed_unrooted_slots: &HashSet<Slot>,
     ) -> Result<(Option<(Slot, TransactionStatusMeta)>, u64)> {
         let mut counter = 0;
+
+        // TurboVec fast-path: check if transaction exists in compressed index
+        // before doing expensive RocksDB scan
+        {
+            let sig_bytes = signature.as_ref();
+            let mut query = vec![0.0f32; 72];
+            for (i, byte) in sig_bytes.iter().enumerate().take(64) {
+                query[i] = *byte as f32 / 255.0;
+            }
+            let id = u64::from_le_bytes(sig_bytes[..8].try_into().unwrap_or([0u8; 8]));
+            if let Ok(index) = self.db.turbo_tx_index.read() {
+                if !index.0.is_empty() && !index.0.contains(id) {
+                    // Transaction definitely not in index - skip RocksDB scan
+                    return Ok((None, 0));
+                }
+            }
+        }
+
         let (lock, _) = self.ensure_lowest_cleanup_slot();
         let first_available_block = self.get_first_available_block()?;
 

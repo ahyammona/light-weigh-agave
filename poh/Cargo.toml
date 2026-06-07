@@ -22,7 +22,6 @@ dev-context-only-utils = []
 shuttle-test = ["dep:shuttle"]
 
 [dependencies]
-agave-votor-messages = { workspace = true }
 arc-swap = { workspace = true }
 core_affinity = { workspace = true }
 crossbeam-channel = { workspace = true }
@@ -42,6 +41,7 @@ solana-runtime = { workspace = true }
 solana-transaction = { workspace = true }
 thiserror = { workspace = true }
 
+agave-votor-messages = { workspace = true }
 [dev-dependencies]
 agave-logger = { path = "../logger", features = ["agave-unstable-api"] }
 assert_matches = { workspace = true }

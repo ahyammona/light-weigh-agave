@@ -3145,10 +3145,9 @@ impl Bank {
             .or(Some(SlotLeader::new_unique()));
         self.leader = leader.expect("genesis processing failed because no staked nodes exist");
 
-        #[cfg(not(feature = "dev-context-only-utils"))]
         let genesis_hash = genesis_config.hash();
         #[cfg(feature = "dev-context-only-utils")]
-        let genesis_hash = genesis_hash.unwrap_or(genesis_config.hash());
+        let genesis_hash = genesis_hash.unwrap_or(genesis_hash);
 
         self.blockhash_queue.write().unwrap().genesis_hash(
             &genesis_hash,

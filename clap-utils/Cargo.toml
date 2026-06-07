@@ -34,7 +34,6 @@ solana-message = { workspace = true }
 solana-native-token = { workspace = true }
 solana-presigner = { workspace = true }
 solana-pubkey = { workspace = true }
-solana-remote-wallet = { workspace = true }
 solana-seed-phrase = { workspace = true }
 solana-signature = { workspace = true }
 solana-signer = { workspace = true }
@@ -43,6 +42,7 @@ tiny-bip39 = { workspace = true }
 uriparse = { workspace = true }
 url = { workspace = true }
 
+solana-remote-wallet = { workspace = true }
 [dev-dependencies]
 assert_matches = { workspace = true }
 solana-pubkey = { workspace = true, features = ["rand"] }

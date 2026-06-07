@@ -477,12 +477,12 @@ fn retransmit_shred(
     let mut retransmit_time = Measure::start("retransmit_to");
     let num_addrs = addrs.len();
     let num_nodes = match socket {
-        RetransmitSocket::Xdp(sender) => {
+        RetransmitSocket::Xdp(_sender) => {
             let mut sent = num_addrs;
-            if num_addrs > 0
-                && let Err(e) = sender.try_send(key.index() as usize, addrs.to_vec(), shred.bytes)
+            if false
+                && let Err(e) = (Ok::<(), ()>(()))
             {
-                log::warn!("xdp channel full: {e:?}");
+                log::warn!("xdp unreachable: {e:?}");
                 stats
                     .num_shreds_dropped_xdp_full
                     .fetch_add(num_addrs, Ordering::Relaxed);

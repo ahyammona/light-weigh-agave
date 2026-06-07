@@ -754,7 +754,7 @@ impl SystemMonitorService {
         const CPUID_MANUFACTURER_EDX_AMD: u32 = 0x69746e65;
         const CPUID_MANUFACTURER_ECX_AMD: u32 = 0x444d4163;
 
-        let cpuid_mfr = __cpuid(0);
+        let cpuid_mfr = unsafe { __cpuid(0) };
         let cpuid_empty = CpuidResult {
             eax: 0,
             ebx: 0,
@@ -785,28 +785,28 @@ impl SystemMonitorService {
         };
 
         let cpuid_processor = if CpuidParamValue::Processor <= max_leaf {
-            __cpuid(CpuidParamValue::Processor.into())
+            unsafe { __cpuid(CpuidParamValue::Processor.into()) }
         } else {
             cpuid_empty
         };
         let cpuid_cache = if CpuidParamValue::Cache <= max_leaf {
-            __cpuid(CpuidParamValue::Cache.into())
+            unsafe { __cpuid(CpuidParamValue::Cache.into()) }
         } else {
             cpuid_empty
         };
         let cpuid_topology = if CpuidParamValue::Topology <= max_leaf {
-            __cpuid(CpuidParamValue::Topology.into())
+            unsafe { __cpuid(CpuidParamValue::Topology.into()) }
         } else {
             cpuid_empty
         };
         let cpuid_extended_0 = if CpuidParamValue::Extended <= max_leaf {
-            __cpuid_count(CpuidParamValue::Extended.into(), 0)
+            unsafe { __cpuid_count(CpuidParamValue::Extended.into(), 0) }
         } else {
             cpuid_empty
         };
         let cpuid_extended_1 = if CpuidParamValue::Extended <= max_leaf {
-            if 1 <= __get_cpuid_max(CpuidParamValue::Extended.into()).1 {
-                __cpuid_count(CpuidParamValue::Extended.into(), 1)
+            if 1 <= unsafe { __get_cpuid_max(CpuidParamValue::Extended.into()) }.1 {
+                unsafe { __cpuid_count(CpuidParamValue::Extended.into(), 1) }
             } else {
                 cpuid_empty
             }

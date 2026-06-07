@@ -1,6 +1,8 @@
 //! The `validator` module hosts all the validator microservices.
 
 pub use solana_perf::report_target_features;
+type Transmitter = ();
+type TransmitterBuilder = ();
 use {
     crate::{
         admin_rpc_post_init::{AdminRpcRequestMetadataPostInit, KeyUpdaterType, KeyUpdaters},
@@ -38,7 +40,6 @@ use {
         vote_history_storage::{NullVoteHistoryStorage, VoteHistoryStorage},
         voting_service::VotingServiceOverride,
     },
-    agave_xdp::transmitter::{Transmitter, TransmitterBuilder},
     anyhow::{Result, anyhow},
     crossbeam_channel::{Receiver, bounded, unbounded},
     serde::{Deserialize, Serialize},
@@ -1555,17 +1556,10 @@ impl Validator {
         // This channel backing up indicates a serious problem in votor
         let (votor_event_sender, votor_event_receiver) = bounded(1000);
 
-        let (xdp_transmitter, turbine_xdp_sender, quic_xdp_sender) =
-            if let Some((xdp_transmit_builder, src_addr)) = xdp_builder_with_src_addr {
-                let (transmitter, sender) = xdp_transmit_builder.build();
-                (
-                    Some(transmitter),
-                    Some(TurbineXdpSender::new(sender.clone(), src_addr)),
-                    Some((sender, *src_addr.ip())),
-                )
-            } else {
-                (None, None, None)
-            };
+        let (xdp_transmitter, turbine_xdp_sender, quic_xdp_sender) = {
+            let _ = xdp_builder_with_src_addr; // XDP removed
+            (None::<()>, None::<()>, None::<((), std::net::Ipv4Addr)>)
+        };
 
         // disable all2all tests if not allowed for a given cluster type
         let alpenglow_socket = if genesis_config.cluster_type == ClusterType::Testnet
@@ -1959,9 +1953,7 @@ impl Validator {
         self.accounts_background_service
             .join()
             .expect("accounts_background_service");
-        if let Some(xdp_transmitter) = self.xdp_transmitter {
-            xdp_transmitter.join().expect("xdp_transmitter");
-        }
+        // XDP transmitter removed
         self.tpu.join().expect("tpu");
         self.tvu.join().expect("tvu");
         if let Some(completed_data_sets_service) = self.completed_data_sets_service {

@@ -17,19 +17,15 @@ name = "solana"
 path = "src/main.rs"
 
 [features]
-default = ["remote-wallet-hidraw"]
+default = []
 agave-unstable-api = []
 dev-context-only-utils = [
-    "solana-faucet/dev-context-only-utils",
     "solana-client/dev-context-only-utils",
 ]
-remote-wallet-hidraw = ["solana-remote-wallet/linux-static-hidraw"]
-remote-wallet-libusb = ["solana-remote-wallet/linux-static-libusb"]
 
 [dependencies]
 agave-feature-set = { workspace = true }
 agave-logger = { workspace = true }
-agave-votor-messages = { workspace = true }
 bincode = { workspace = true }
 bs58 = { workspace = true }
 clap = { workspace = true }
@@ -71,7 +67,6 @@ solana-packet = { workspace = true }
 solana-program-runtime = { workspace = true }
 solana-pubkey = { workspace = true }
 solana-pubsub-client = { workspace = true }
-solana-remote-wallet = { workspace = true }
 solana-rent = { workspace = true }
 solana-rpc-client = { workspace = true, features = ["default"] }
 solana-rpc-client-api = { workspace = true }
@@ -96,18 +91,17 @@ thiserror = { workspace = true }
 tiny-bip39 = { workspace = true }
 tokio = { workspace = true }
 
+solana-remote-wallet = { workspace = true }
+agave-votor-messages = { workspace = true }
 [dev-dependencies]
 assert_matches = { workspace = true }
 solana-client = { path = "../client", features = ["dev-context-only-utils"] }
-solana-faucet = { path = "../faucet", features = ["agave-unstable-api", "dev-context-only-utils"] }
 solana-fee-calculator = { workspace = true }
 solana-fee-structure = { workspace = true }
-solana-net-utils = { path = "../net-utils", features = ["agave-unstable-api"] }
 solana-nonce-account = { workspace = true }
 solana-presigner = { workspace = true }
 solana-rpc = { path = "../rpc", features = ["agave-unstable-api"] }
 solana-sha256-hasher = { workspace = true }
-solana-test-validator = { path = "../test-validator", features = ["agave-unstable-api", "dev-context-only-utils"] }
 tempfile = { workspace = true }
 test-case = { workspace = true }
 

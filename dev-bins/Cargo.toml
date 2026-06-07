@@ -81,12 +81,8 @@ solana-connection-cache = { path = "../connection-cache", version = "=4.2.0-alph
 solana-core = { path = "../core", version = "=4.2.0-alpha.0", features = ["agave-unstable-api"] }
 solana-cost-model = { path = "../cost-model", version = "=4.2.0-alpha.0", features = ["agave-unstable-api"] }
 solana-entry = { path = "../entry", version = "=4.2.0-alpha.0", features = ["agave-unstable-api"] }
-solana-faucet = { path = "../faucet", version = "=4.2.0-alpha.0", features = ["agave-unstable-api"] }
 solana-feature-gate-interface = "4.0.0"
 solana-fee-calculator = "3.2.0"
-solana-genesis = { path = "../genesis", version = "=4.2.0-alpha.0", features = ["agave-unstable-api"] }
-solana-genesis-config = "4.0.0"
-solana-genesis-utils = { path = "../genesis-utils", version = "=4.2.0-alpha.0", features = ["agave-unstable-api"] }
 solana-geyser-plugin-manager = { path = "../geyser-plugin-manager", version = "=4.2.0-alpha.0", features = ["agave-unstable-api"] }
 solana-hash = "4.3.0"
 solana-inflation = "3.1.0"
@@ -96,12 +92,10 @@ solana-keypair = "3.1.2"
 solana-ledger = { path = "../ledger", version = "=4.2.0-alpha.0", features = ["agave-unstable-api"] }
 solana-loader-v3-interface = "7.0.0"
 solana-loader-v4-interface = "3.1.0"
-solana-local-cluster = { path = "../local-cluster", version = "=4.2.0-alpha.0", features = ["agave-unstable-api"] }
 solana-measure = { path = "../measure", version = "=4.2.0-alpha.0", features = ["agave-unstable-api"] }
 solana-message = "4.1.0"
 solana-metrics = { path = "../metrics", version = "=4.2.0-alpha.0", features = ["agave-unstable-api"] }
 solana-native-token = "3.0.0"
-solana-net-utils = { path = "../net-utils", version = "=4.2.0-alpha.0", features = ["agave-unstable-api"] }
 solana-nonce = "3.2.0"
 solana-precompile-error = "3.0.0"
 solana-program-runtime = { path = "../program-runtime", version = "=4.2.0-alpha.0", features = ["agave-unstable-api"] }
@@ -119,7 +113,6 @@ solana-shred-version = "3.0.1"
 solana-signature = { version = "3.4.0", default-features = false }
 solana-signer = "3.0.0"
 solana-stake-interface = "4.2.0"
-solana-storage-bigtable = { path = "../storage-bigtable", version = "=4.2.0-alpha.0", features = ["agave-unstable-api"] }
 solana-streamer = { path = "../streamer", version = "=4.2.0-alpha.0", features = ["agave-unstable-api"] }
 solana-svm = { path = "../svm", version = "=4.2.0-alpha.0", features = ["agave-unstable-api"] }
 solana-svm-callback = { path = "../svm-callback", version = "=4.2.0-alpha.0", features = ["agave-unstable-api"] }
@@ -131,7 +124,6 @@ solana-syscalls = { path = "../syscalls", version = "=4.2.0-alpha.0", features =
 solana-system-interface = "3.2"
 solana-system-program = { path = "../programs/system", version = "=4.2.0-alpha.0", features = ["agave-unstable-api"] }
 solana-sysvar-id = "3.1.0"
-solana-test-validator = { path = "../test-validator", version = "=4.2.0-alpha.0" }
 solana-time-utils = "3.0.0"
 solana-tps-client = { path = "../tps-client", version = "=4.2.0-alpha.0", features = ["agave-unstable-api"] }
 solana-tpu-client = { path = "../tpu-client", version = "=4.2.0-alpha.0", default-features = false, features = ["agave-unstable-api"] }
@@ -152,10 +144,8 @@ debug = "line-tables-only"
 # curve25519-dalek uses the simd backend by default in v4 if possible,
 # which has very slow performance on some platforms with opt-level 0,
 # which is the default for dev and test builds.
-# This slowdown causes certain interactions in the solana-test-validator,
 # such as verifying ZK proofs in transactions, to take much more than 400ms,
 # creating problems in the testing environment.
-# To enable better performance in solana-test-validator during tests and dev builds,
 # we override the opt-level to 3 for the crate.
 [profile.dev.package.curve25519-dalek]
 opt-level = 3

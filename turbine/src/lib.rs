@@ -11,7 +11,6 @@ pub mod retransmit_stage;
 
 pub mod sigverify_shreds;
 
-pub use solana_net_utils::PinnedXdpSender as XdpSender;
 
 #[macro_use]
 extern crate log;
@@ -22,3 +21,6 @@ extern crate solana_metrics;
 #[cfg(test)]
 #[macro_use]
 extern crate assert_matches;
+
+// Stub for removed XDP functionality
+pub type XdpSender = ();

@@ -21,7 +21,6 @@ dev-context-only-utils = ["dep:anyhow", "dep:pcap-file", "dep:hxdmp"]
 shuttle-test = ["dep:shuttle", "solana-svm-type-overrides/shuttle-test"]
 
 [dependencies]
-agave-xdp = { workspace = true }
 anyhow = { workspace = true, optional = true }
 bincode = { workspace = true }
 bytes = { workspace = true }

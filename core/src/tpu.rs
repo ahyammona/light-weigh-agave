@@ -1,6 +1,7 @@
 //! The `tpu` module implements the Transaction Processing Unit, a
 //! multi-stage transaction processing pipeline in software.
 
+use solana_turbine::XdpSender;
 use {
     crate::{
         admin_rpc_post_init::{KeyUpdaterType, KeyUpdaters},
@@ -25,7 +26,6 @@ use {
     },
     agave_banking_stage_ingress_types::SchedulerPriorityFloor,
     agave_votor::event::VotorEventSender,
-    agave_xdp::transmitter::XdpSender,
     crossbeam_channel::{Receiver, bounded, unbounded},
     solana_clock::Slot,
     solana_gossip::cluster_info::ClusterInfo,
@@ -54,7 +54,6 @@ use {
             SimpleQosQuicStreamerConfig, SpawnServerResult, SwQosQuicStreamerConfig,
             spawn_simple_qos_server, spawn_stake_weighted_qos_server,
         },
-        quic_socket::QuicSocket,
         streamer::StakedNodes,
     },
     solana_turbine::{
@@ -207,7 +206,7 @@ impl Tpu {
         } = banking_tracer_channels;
 
         // Streamer for Votes:
-        let quic_vote_sockets: Vec<QuicSocket> =
+        let quic_vote_sockets: Vec<std::net::UdpSocket> =
             tpu_vote_quic_sockets.into_iter().map(Into::into).collect();
         let (
             SpawnServerResult {
@@ -430,13 +429,13 @@ impl Tpu {
 fn into_quic_sockets(
     sockets: impl IntoIterator<Item = UdpSocket>,
     quic_xdp_sender: Option<(XdpSender, Ipv4Addr)>,
-) -> impl Iterator<Item = QuicSocket> {
+) -> impl Iterator<Item = std::net::UdpSocket> {
     sockets
         .into_iter()
         .map(move |socket| match &quic_xdp_sender {
             Some((xdp_sender, fallback_src_ip)) => {
-                QuicSocket::with_xdp(socket, *fallback_src_ip, xdp_sender.clone())
+                socket
             }
-            None => QuicSocket::from(socket),
+            None => std::net::UdpSocket::from(socket),
         })
 }

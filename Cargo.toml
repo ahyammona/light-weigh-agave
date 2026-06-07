@@ -2,13 +2,9 @@
 members = [
     "account-decoder",
     "account-decoder-client-types",
-    "accounts-cluster-bench",
     "accounts-db",
     "accounts-db/store-histogram",
     "banking-stage-ingress-types",
-    "banks-client",
-    "banks-interface",
-    "banks-server",
     "bloom",
     "bls-cert-verify",
     "bucket_map",
@@ -20,42 +16,31 @@ members = [
     "cli-config",
     "cli-output",
     "client",
-    "client-test",
     "compute-budget",
     "compute-budget-instruction",
     "connection-cache",
     "core",
     "cost-model",
-    "download-utils",
     "entry",
-    "faucet",
-    "faucet-cli",
     "feature-set",
+    "faucet",
     "fee",
     "fs",
-    "genesis",
-    "genesis-utils",
     "geyser-plugin-interface",
     "geyser-plugin-manager",
     "gossip",
     "gossip-cli",
-    "install",
     "io-uring",
-    "keygen",
     "lattice-hash",
     "leader-schedule",
     "ledger",
-    "local-cluster",
     "logger",
     "math-utils",
     "measure",
     "merkle-tree",
     "metrics",
-    "net-utils",
-    "notifier",
     "perf",
     "poh",
-    "poh-bench",
     "precompiles",
     "program-binaries",
     "program-runtime",
@@ -67,33 +52,33 @@ members = [
     "programs/ed25519-tests",
     "programs/system",
     "programs/vote",
-    "programs/zk-elgamal-proof",
-    "programs/zk-elgamal-proof-tests",
     "programs/zk-token-proof",
+    "programs/zk-elgamal-proof",
     "pubsub-client",
     "quic-client",
     "random",
     "rayon-threadlimit",
-    "rbpf-cli",
-    "remote-wallet",
     "reserved-account-keys",
+    "remote-wallet",
     "rpc",
     "rpc-client",
     "rpc-client-api",
     "rpc-client-nonce-utils",
     "rpc-client-types",
-    "rpc-test",
     "runtime",
     "runtime-transaction",
     "scheduler-bindings",
     "scheduling-utils",
     "send-transaction-service",
     "snapshots",
-    "stake-accounts",
     "storage-bigtable",
-    "storage-bigtable/build-proto",
     "storage-proto",
+    "genesis-utils",
+    "download-utils",
     "streamer",
+    "net-utils",
+    "tls-utils",
+    "xdp",
     "svm",
     "svm-callback",
     "svm-feature-set",
@@ -104,28 +89,22 @@ members = [
     "svm-type-overrides",
     "syscalls",
     "syscalls/gen-syscall-list",
-    "test-validator",
-    "tls-utils",
-    "tokens",
     "tps-client",
     "tpu-client",
+    "udp-client",
     "tpu-client-next",
     "transaction-context",
     "transaction-status",
     "transaction-status-client-types",
     "transaction-view",
     "turbine",
-    "udp-client",
     "unified-scheduler-logic",
     "unified-scheduler-pool",
     "validator",
     "version",
     "vote",
-    "votor",
     "votor-messages",
-    "watchtower",
-    "xdp",
-    "xdp-ebpf",
+    "votor",
 ]
 
 exclude = [
@@ -177,11 +156,19 @@ agave-reserved-account-keys = { path = "reserved-account-keys", version = "=4.2.
 agave-scheduler-bindings = { path = "scheduler-bindings", version = "=4.2.0-alpha.0", features = ["agave-unstable-api"] }
 agave-scheduling-utils = { path = "scheduling-utils", version = "=4.2.0-alpha.0", features = ["agave-unstable-api"] }
 agave-snapshots = { path = "snapshots", version = "=4.2.0-alpha.0", features = ["agave-unstable-api"] }
-agave-transaction-view = { path = "transaction-view", version = "=4.2.0-alpha.0", features = ["agave-unstable-api"] }
+solana-zk-token-proof-program = { path = "programs/zk-token-proof", version = "=4.2.0-alpha.0", features = ["agave-unstable-api"] }
+solana-zk-elgamal-proof-program = { path = "programs/zk-elgamal-proof", version = "=4.2.0-alpha.0", features = ["agave-unstable-api"] }
+solana-udp-client = { path = "udp-client", version = "=4.2.0-alpha.0", features = ["agave-unstable-api"] }
+solana-faucet = { path = "faucet", version = "=4.2.0-alpha.0", features = ["agave-unstable-api"] }
+solana-genesis-config = { version = "4.0.0", features = ["serde"] }
+solana-download-utils = { path = "download-utils", version = "=4.2.0-alpha.0", features = ["agave-unstable-api"] }
+solana-storage-bigtable = { path = "storage-bigtable", version = "=4.2.0-alpha.0", features = ["agave-unstable-api"] }
+solana-storage-proto = { path = "storage-proto", version = "=4.2.0-alpha.0", features = ["agave-unstable-api"] }
+solana-genesis-utils = { path = "genesis-utils", version = "=4.2.0-alpha.0", features = ["agave-unstable-api"] }
+solana-remote-wallet = { path = "remote-wallet", version = "=4.2.0-alpha.0", default-features = false, features = ["agave-unstable-api"] }
 agave-votor = { path = "votor", version = "=4.2.0-alpha.0", features = ["agave-unstable-api"] }
 agave-votor-messages = { path = "votor-messages", version = "=4.2.0-alpha.0", features = ["agave-unstable-api"] }
-agave-xdp = { path = "xdp", version = "=4.2.0-alpha.0", features = ["agave-unstable-api"] }
-agave-xdp-ebpf = { path = "xdp-ebpf", version = "=4.2.0-alpha.0", features = ["agave-unstable-api"] }
+agave-transaction-view = { path = "transaction-view", version = "=4.2.0-alpha.0", features = ["agave-unstable-api"] }
 ahash = "0.8.12"
 anyhow = "1.0.102"
 aquamarine = "0.6.0"
@@ -345,9 +332,6 @@ solana-account-info = "3.1.1"
 solana-accounts-db = { path = "accounts-db", version = "=4.2.0-alpha.0", features = ["agave-unstable-api"] }
 solana-address = "2.6.0"
 solana-address-lookup-table-interface = "3.1.0"
-solana-banks-client = { path = "banks-client", version = "=4.2.0-alpha.0", features = ["agave-unstable-api"] }
-solana-banks-interface = { path = "banks-interface", version = "=4.2.0-alpha.0", features = ["agave-unstable-api"] }
-solana-banks-server = { path = "banks-server", version = "=4.2.0-alpha.0", features = ["agave-unstable-api"] }
 solana-bincode = "3.1.0"
 solana-blake3-hasher = "3.1.0"
 solana-bloom = { path = "bloom", version = "=4.2.0-alpha.0", features = ["agave-unstable-api"] }
@@ -379,14 +363,12 @@ solana-cost-model = { path = "cost-model", version = "=4.2.0-alpha.0", features 
 solana-cpi = "3.1.0"
 solana-curve25519 = "4.0.1"
 solana-derivation-path = "3.0.0"
-solana-download-utils = { path = "download-utils", version = "=4.2.0-alpha.0", features = ["agave-unstable-api"] }
 solana-ed25519-program = "3.0.0"
 solana-entry = { path = "entry", version = "=4.2.0-alpha.0", features = ["agave-unstable-api"] }
 solana-epoch-info = "3.1.0"
 solana-epoch-rewards = "3.0.2"
 solana-epoch-rewards-hasher = "3.1.0"
 solana-epoch-schedule = "3.1.0"
-solana-faucet = { path = "faucet", version = "=4.2.0-alpha.0", features = ["agave-unstable-api"] }
 solana-feature-gate-interface = "4.0.0"
 solana-fee = { path = "fee", version = "=4.2.0-alpha.0", features = ["agave-unstable-api"] }
 solana-fee-calculator = "3.2.0"
@@ -394,9 +376,6 @@ solana-fee-structure = "3.0.0"
 solana-file-download = "3.1.4"
 solana-frozen-abi = "3.5.0"
 solana-frozen-abi-macro = "3.5.0"
-solana-genesis = { path = "genesis", version = "=4.2.0-alpha.0", features = ["agave-unstable-api"] }
-solana-genesis-config = "4.0.0"
-solana-genesis-utils = { path = "genesis-utils", version = "=4.2.0-alpha.0", features = ["agave-unstable-api"] }
 solana-geyser-plugin-manager = { path = "geyser-plugin-manager", version = "=4.2.0-alpha.0", features = ["agave-unstable-api"] }
 solana-gossip = { path = "gossip", version = "=4.2.0-alpha.0", features = ["agave-unstable-api"] }
 solana-hard-forks = "3.1.0"
@@ -415,18 +394,15 @@ solana-ledger = { path = "ledger", version = "=4.2.0-alpha.0", features = ["agav
 solana-loader-v2-interface = "3.0.0"
 solana-loader-v3-interface = "7.0.0"
 solana-loader-v4-interface = "3.1.0"
-solana-local-cluster = { path = "local-cluster", version = "=4.2.0-alpha.0", features = ["agave-unstable-api"] }
 solana-measure = { path = "measure", version = "=4.2.0-alpha.0", features = ["agave-unstable-api"] }
 solana-merkle-tree = { path = "merkle-tree", version = "=4.2.0-alpha.0", features = ["agave-unstable-api"] }
 solana-message = "4.2.0"
 solana-metrics = { path = "metrics", version = "=4.2.0-alpha.0", features = ["agave-unstable-api"] }
 solana-msg = "3.1.0"
 solana-native-token = "3.0.0"
-solana-net-utils = { path = "net-utils", version = "=4.2.0-alpha.0", features = ["agave-unstable-api"] }
 solana-nohash-hasher = "0.2.1"
 solana-nonce = "3.2.0"
 solana-nonce-account = "4.1.0"
-solana-notifier = { path = "notifier", version = "=4.2.0-alpha.0", features = ["agave-unstable-api"] }
 solana-offchain-message = "3.0.0"
 solana-packet = "4.1.0"
 solana-perf = { path = "perf", version = "=4.2.0-alpha.0", features = ["agave-unstable-api"] }
@@ -447,7 +423,6 @@ solana-pubkey = { version = "4.2.0", default-features = false }
 solana-pubsub-client = { path = "pubsub-client", version = "=4.2.0-alpha.0" }
 solana-quic-client = { path = "quic-client", version = "=4.2.0-alpha.0", features = ["agave-unstable-api"] }
 solana-rayon-threadlimit = { path = "rayon-threadlimit", version = "=4.2.0-alpha.0", features = ["agave-unstable-api"] }
-solana-remote-wallet = { path = "remote-wallet", version = "=4.2.0-alpha.0", default-features = false, features = ["agave-unstable-api"] }
 solana-rent = "4.2.0"
 solana-reward-info = "6.2.0"
 solana-rpc = { path = "rpc", version = "=4.2.0-alpha.0", features = ["agave-unstable-api"] }
@@ -480,9 +455,9 @@ solana-slot-hashes = "3.0.2"
 solana-slot-history = "3.0.1"
 solana-stable-layout = "3.0.1"
 solana-stake-interface = "4.2.0"
-solana-storage-bigtable = { path = "storage-bigtable", version = "=4.2.0-alpha.0", features = ["agave-unstable-api"] }
-solana-storage-proto = { path = "storage-proto", version = "=4.2.0-alpha.0", features = ["agave-unstable-api"] }
 solana-streamer = { path = "streamer", version = "=4.2.0-alpha.0", features = ["agave-unstable-api"] }
+solana-net-utils = { path = "net-utils", version = "=4.2.0-alpha.0", features = ["agave-unstable-api"] }
+solana-tls-utils = { path = "tls-utils", version = "=4.2.0-alpha.0", features = ["agave-unstable-api"] }
 solana-svm = { path = "svm", version = "=4.2.0-alpha.0", features = ["agave-unstable-api"] }
 solana-svm-callback = { path = "svm-callback", version = "=4.2.0-alpha.0", features = ["agave-unstable-api"] }
 solana-svm-feature-set = { path = "svm-feature-set", version = "=4.2.0-alpha.0", features = ["agave-unstable-api"] }
@@ -497,9 +472,7 @@ solana-system-program = { path = "programs/system", version = "=4.2.0-alpha.0", 
 solana-system-transaction = "4.0.0"
 solana-sysvar = "4.0.0"
 solana-sysvar-id = "3.1.0"
-solana-test-validator = { path = "test-validator", version = "=4.2.0-alpha.0", features = ["agave-unstable-api"] }
 solana-time-utils = "3.0.0"
-solana-tls-utils = { path = "tls-utils", version = "=4.2.0-alpha.0", features = ["agave-unstable-api"] }
 solana-tpu-client = { path = "tpu-client", version = "=4.2.0-alpha.0", default-features = false, features = ["agave-unstable-api"] }
 solana-tpu-client-next = { path = "tpu-client-next", version = "=4.2.0-alpha.0", features = ["agave-unstable-api"] }
 solana-transaction = "4.1.2"
@@ -508,7 +481,6 @@ solana-transaction-error = "3.2.0"
 solana-transaction-status = { path = "transaction-status", version = "=4.2.0-alpha.0", features = ["agave-unstable-api"] }
 solana-transaction-status-client-types = { path = "transaction-status-client-types", version = "=4.2.0-alpha.0", features = ["agave-unstable-api"] }
 solana-turbine = { path = "turbine", version = "=4.2.0-alpha.0", features = ["agave-unstable-api"] }
-solana-udp-client = { path = "udp-client", version = "=4.2.0-alpha.0", features = ["agave-unstable-api"] }
 solana-unified-scheduler-logic = { path = "unified-scheduler-logic", version = "=4.2.0-alpha.0", features = ["agave-unstable-api"] }
 solana-unified-scheduler-pool = { path = "unified-scheduler-pool", version = "=4.2.0-alpha.0", features = ["agave-unstable-api"] }
 solana-validator-exit = "3.0.0"
@@ -517,9 +489,7 @@ solana-vote = { path = "vote", version = "=4.2.0-alpha.0", features = ["agave-un
 solana-vote-interface = "6.0.0"
 solana-vote-program = { path = "programs/vote", version = "=4.2.0-alpha.0", default-features = false, features = ["agave-unstable-api"] }
 solana-wincode-varint = "1.0.0"
-solana-zk-elgamal-proof-program = { path = "programs/zk-elgamal-proof", version = "=4.2.0-alpha.0", features = ["agave-unstable-api"] }
 solana-zk-sdk = "5.0.1"
-solana-zk-token-proof-program = { path = "programs/zk-token-proof", version = "=4.2.0-alpha.0", features = ["agave-unstable-api"] }
 spl-associated-token-account-interface = "2.0.0"
 spl-generic-token = "2.0.0"
 spl-memo-interface = "2.1.0"
@@ -572,10 +542,8 @@ debug = "line-tables-only"
 # curve25519-dalek uses the simd backend by default in v4 if possible,
 # which has very slow performance on some platforms with opt-level 0,
 # which is the default for dev and test builds.
-# This slowdown causes certain interactions in the solana-test-validator,
 # such as verifying ZK proofs in transactions, to take much more than 400ms,
 # creating problems in the testing environment.
-# To enable better performance in solana-test-validator during tests and dev builds,
 # we override the opt-level to 3 for the crate.
 [profile.dev.package.curve25519-dalek]
 opt-level = 3
@@ -606,4 +574,4 @@ codegen-units = 1
 
 [patch.crates-io]
 # for details, see https://github.com/anza-xyz/crossbeam/commit/fd279d707025f0e60951e429bf778b4813d1b6bf
-crossbeam-epoch = { git = "https://github.com/anza-xyz/crossbeam", rev = "fd279d707025f0e60951e429bf778b4813d1b6bf" }
+# crossbeam-epoch = { git = "https://github.com/anza-xyz/crossbeam", rev = "fd279d707025f0e60951e429bf778b4813d1b6bf" }

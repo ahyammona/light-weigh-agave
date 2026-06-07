@@ -5,7 +5,6 @@ use {
             qos::{ConnectionContext, OpaqueStreamerCounter, QosController},
         },
         quic::{QuicServerError, QuicStreamerConfig, StreamerStats, configure_server},
-        quic_socket::{QuicSocket, QuicXdpSocketParts, QuicXdpTxSocket},
         streamer::StakedNodes,
     },
     bytes::{BufMut, Bytes, BytesMut},
@@ -13,7 +12,7 @@ use {
     futures::{Future, StreamExt as _, stream::FuturesUnordered},
     indexmap::map::{Entry, IndexMap},
     quinn::{
-        Accept, AsyncUdpSocket, Connecting, Connection, Endpoint, EndpointConfig, TokioRuntime,
+        Accept, Connecting, Connection, Endpoint, EndpointConfig, TokioRuntime,
     },
     rand::{Rng, rng},
     smallvec::SmallVec,
@@ -140,7 +139,7 @@ pub struct SpawnNonBlockingServerResult {
 pub(crate) fn spawn_server<Q, C>(
     name: &'static str,
     stats: Arc<StreamerStats>,
-    sockets: impl IntoIterator<Item = QuicSocket>,
+    sockets: impl IntoIterator<Item = std::net::UdpSocket>,
     keypair: &Keypair,
     packet_sender: Sender<PacketBatch>,
     quic_server_params: QuicStreamerConfig,
@@ -157,32 +156,13 @@ where
 
     let endpoints = sockets
         .into_iter()
-        .map(|sock| match sock {
-            QuicSocket::Kernel(socket) => Endpoint::new(
+        .map(|socket| Endpoint::new(
                 EndpointConfig::default(),
                 Some(config.clone()),
                 socket,
                 Arc::new(TokioRuntime),
             )
-            .map_err(QuicServerError::EndpointFailed),
-            QuicSocket::Xdp(QuicXdpSocketParts {
-                socket,
-                fallback_src_ip,
-                xdp_sender,
-            }) => {
-                let socket = Arc::new(
-                    QuicXdpTxSocket::new(socket, fallback_src_ip, xdp_sender)
-                        .map_err(QuicServerError::EndpointFailed)?,
-                ) as Arc<dyn AsyncUdpSocket>;
-                Endpoint::new_with_abstract_socket(
-                    EndpointConfig::default(),
-                    Some(config.clone()),
-                    socket,
-                    Arc::new(TokioRuntime),
-                )
-                .map_err(QuicServerError::EndpointFailed)
-            }
-        })
+            .map_err(QuicServerError::EndpointFailed))
         .collect::<Result<Vec<_>, _>>()?;
 
     let max_concurrent_connections = qos.max_concurrent_connections();
