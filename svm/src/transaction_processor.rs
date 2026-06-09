@@ -1,3 +1,6 @@
+use turbovec::IdMapIndex;
+use std::sync::Mutex;
+
 use {
     crate::{
         account_loader::{
@@ -213,6 +216,10 @@ pub struct TransactionBatchProcessor<FG: ForkGraph> {
     builtin_program_cache: RwLock<ProgramCacheForTxBatch>,
 
     execution_cost: SVMTransactionExecutionCost,
+    /// TurboVec index for transaction behavior similarity search
+    pub turbo_tx_index: Arc<Mutex<IdMapIndex>>,
+    /// TurboVec index for transaction behavior similarity search
+    pub turbo_tx_index: Arc<Mutex<IdMapIndex>>,
 }
 
 impl<FG: ForkGraph> Debug for TransactionBatchProcessor<FG> {
@@ -240,6 +247,7 @@ impl<FG: ForkGraph> Default for TransactionBatchProcessor<FG> {
             builtin_program_ids: RwLock::new(HashSet::new()),
             builtin_program_cache: RwLock::new(ProgramCacheForTxBatch::new(Slot::default())),
             execution_cost: SVMTransactionExecutionCost::default(),
+            turbo_tx_index: Arc::new(Mutex::new(IdMapIndex::new_lazy(32).expect("TurboVec init failed"))),
         }
     }
 }
@@ -607,7 +615,21 @@ impl<FG: ForkGraph> TransactionBatchProcessor<FG> {
                 }
 
                 // Preserve the failure that triggered the batch to abort.
-                processing_results.push(processing_result);
+                // TurboVec: vectorize transaction behavior
+            if let Ok(ref _result) = processing_result {
+                let keys = tx.account_keys();
+                let num_keys = keys.len() as f32;
+                let num_instructions = tx.instructions().len() as f32;
+                let vec: Vec<f32> = (0..32).map(|i| match i {
+                    0 => num_keys,
+                    1 => num_instructions,
+                    _ => if i < keys.len() + 2 { keys[i-2].to_bytes()[0] as f32 } else { 0.0 },
+                }).collect();
+                if let Ok(mut index) = self.turbo_tx_index.lock() {
+                    let _ = index.insert(0026vec);
+                }
+            }
+            processing_results.push(processing_result);
 
                 // Abort remaining transactions.
                 processing_results.extend(
@@ -625,6 +647,20 @@ impl<FG: ForkGraph> TransactionBatchProcessor<FG> {
                 };
             }
 
+            // TurboVec: vectorize transaction behavior
+            if let Ok(ref _result) = processing_result {
+                let keys = tx.account_keys();
+                let num_keys = keys.len() as f32;
+                let num_instructions = tx.instructions().len() as f32;
+                let vec: Vec<f32> = (0..32).map(|i| match i {
+                    0 => num_keys,
+                    1 => num_instructions,
+                    _ => if i < keys.len() + 2 { keys[i-2].to_bytes()[0] as f32 } else { 0.0 },
+                }).collect();
+                if let Ok(mut index) = self.turbo_tx_index.lock() {
+                    let _ = index.insert(0026vec);
+                }
+            }
             processing_results.push(processing_result);
         }
 
