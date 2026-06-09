@@ -1269,6 +1269,27 @@ impl<FG: ForkGraph> TransactionBatchProcessor<FG> {
             .replenish(program_id, entry);
     }
 
+    /// Query TurboVec index for transactions with similar behavior
+    /// Returns top-k most similar transaction vectors
+    pub fn find_similar_transactions(&self, query_accounts: &[solana_pubkey::Pubkey], query_instruction_count: usize, top_k: usize) -> Vec<Vec<f32>> {
+        let num_keys = query_accounts.len() as f32;
+        let num_instructions = query_instruction_count as f32;
+        let query_vec: Vec<f32> = (0..32).map(|i| match i {
+            0 => num_keys,
+            1 => num_instructions,
+            _ => if i < query_accounts.len() + 2 { query_accounts[i-2].to_bytes()[0] as f32 } else { 0.0 },
+        }).collect();
+        if let Ok(index) = self.turbo_tx_index.lock() {
+            index.search(&query_vec, top_k)
+                .unwrap_or_default()
+                .into_iter()
+                .map(|r| r.vector.to_vec())
+                .collect()
+        } else {
+            vec![]
+        }
+    }
+
     #[cfg(feature = "dev-context-only-utils")]
     #[cfg_attr(feature = "dev-context-only-utils", qualifiers(pub))]
     fn writable_sysvar_cache(&self) -> &RwLock<SysvarCache> {
